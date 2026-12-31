@@ -262,17 +262,14 @@ for bus in model.bus:
             branch[(bus, node)] = branch_data[ (node,bus) ]
 branch.update(branch_data)
 
-# Adding the bij in the branch data
+# Adding the bij in the branch data: bij = admittance
 branch[(21,22)]['bij']=""
 for (bus, node) in branch:
     branch[ (bus, node) ]['bij'] = 1/branch[bus, node]['x']
 
 #%% BUS TO BUS CONNECTION
-
-conex = {}
-for (bus,node), row in branch.items():
-    if row['Limit'] :
-        conex[bus,node] = 1
+# This dictionary defines whether two buses are connected or not
+conex={(bus,node):1 for (bus,node),row in branch.items() if row['Limit']}
 
 ################################################
 # %% DECISION VARIABLES
